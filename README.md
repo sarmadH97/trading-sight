@@ -1,75 +1,163 @@
-# React + TypeScript + Vite
+# 📊 TradeSight — Country Economic Dashboard (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Compare multiple macro-economic indicators between two countries using live data from the **TradingEconomics API**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧭 Overview
 
-## React Compiler
+**TradeSight** is a React + TypeScript web application that visualizes global macroeconomic data in an interactive dashboard.  
+It allows users to pick two countries and compare several key indicators — such as GDP growth, inflation, unemployment, interest rate, and government debt-to-GDP — with live data fetched from the [TradingEconomics Developer API](https://developer.tradingeconomics.com/).
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- 🌍 Country selector for easy comparison  
+- 📈 Multi-indicator visualization using Recharts  
+- 🧮 Summary comparison table  
+- 🧠 Auto-generated text insights  
+- ⚡ Built with Vite + React + TypeScript + TailwindCSS  
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧰 Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Category | Tool / Library |
+|-----------|----------------|
+| Framework | [React 18](https://react.dev/) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Build Tool | [Vite](https://vitejs.dev/) |
+| Styling | [TailwindCSS](https://tailwindcss.com/) |
+| Charts | [Recharts](https://recharts.org/en-US/) |
+| HTTP Client | [Axios](https://axios-http.com/) |
+| API | [TradingEconomics REST API](https://docs.tradingeconomics.com/) |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## ⚙️ Getting Started
+
+### 1️⃣ Clone or Fork
+
+```bash
+git clone https://github.com/<your-username>/tradingeconomics.git
+cd trade-sight
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2️⃣ Install Dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3️⃣ Add Environment Variables
+
+Create a `.env` file in the project root:
+
+```bash
+VITE_TE_API_KEY=guest:guest
+```
+
+> ⚠️ Replace `guest:guest` with your own API key from  
+> [developer.tradingeconomics.com](https://developer.tradingeconomics.com/) for full access.
+
+### 4️⃣ Run the App
+
+```bash
+npm run dev
+```
+
+Visit **http://localhost:5173** in your browser.
+
+---
+
+## 🧩 Project Structure
+
+```
+src/
+├─ api/
+│  └─ teClient.ts          # Handles TradingEconomics API calls
+├─ components/
+│  ├─ CountrySelector.tsx  # Dropdown selector for countries
+│  ├─ IndicatorChart.tsx   # Recharts line chart component
+│  ├─ ComparisonTable.tsx  # Data comparison table
+│  └─ InsightCard.tsx      # Insight summary component
+├─ types/
+│  └─ index.ts             # TypeScript interfaces
+├─ App.tsx                 # Main app logic
+└─ main.tsx                # Entry point
+```
+
+---
+
+## 📈 Example API Usage
+
+**Fetch GDP Growth for United States:**
+
+```ts
+GET https://api.tradingeconomics.com/historical/country/united%20states/indicator/gdp?c=guest:guest
+```
+
+**Response Example:**
+```json
+[
+  {
+    "Country": "United States",
+    "Category": "GDP Growth Rate",
+    "DateTime": "2024-07-01T00:00:00Z",
+    "Value": 2.5
+  }
+]
+```
+
+---
+
+## 🧠 How It Works
+
+1. The user selects two countries.  
+2. The app calls the TradingEconomics API for several indicators per country.  
+3. Data is formatted and displayed in:
+   - **Charts** (Recharts line charts)
+   - **Tables** (comparison of latest values)
+   - **Text Insights** (basic logic-based comparisons)
+
+---
+
+## 🧪 Troubleshooting
+
+**403 Forbidden?**  
+Your key or endpoint may not have access to certain data.  
+Try:
+- Verifying your API key is correct and active.  
+- Testing with a simpler endpoint (like `/country/all`).  
+- Checking that your account plan includes the indicator.  
+- Avoiding browser-direct API calls (CORS limits). Use a proxy if needed.
+
+---
+
+## 📤 Deployment
+
+You can easily deploy the project via:
+- **GitHub Pages**
+- **Vercel**
+- **Netlify**
+
+For Vite projects:
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 🧾 License
+
+This project is open-source and free for educational purposes.  
+All economic data is provided by [TradingEconomics](https://tradingeconomics.com) under their developer terms.
+
+---
+
+## 👨‍💻 Author
+
+**Sarmad Hussain**  
+[LinkedIn](https://linkedin.com/in/sarmad-hussainz) • [GitHub](https://github.com/sarmadH97)
