@@ -1,9 +1,8 @@
 import React from "react";
-import type { IndicatorsMap } from "../types";
 
 interface Props {
   indicators: string[];
-  data: IndicatorsMap;
+  data: Record<string, { a?: number; b?: number }>;
 }
 
 const ComparisonTable: React.FC<Props> = ({ indicators, data }) => (
@@ -16,7 +15,7 @@ const ComparisonTable: React.FC<Props> = ({ indicators, data }) => (
       </tr>
     </thead>
     <tbody>
-      {indicators.map((ind) => (
+      {indicators.map(ind => (
         <tr key={ind} className="border-t">
           <td className="p-2">{ind}</td>
           <td className="p-2">{data[ind]?.a ?? "—"}</td>
@@ -26,5 +25,6 @@ const ComparisonTable: React.FC<Props> = ({ indicators, data }) => (
     </tbody>
   </table>
 );
+
 
 export default ComparisonTable;
